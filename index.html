@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALT Cyber Club | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">ALT</div><div><h2>ALT CYBER</h2><span>GAMING CLUB</span></div></div>
+    <div class="menu-title">МЕНЮ</div>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">▦ Главная</button>
+      <button class="nav-btn" data-page="computers">▣ Компьютеры</button>
+      <button class="nav-btn" data-page="clients">♙ Клиенты</button>
+      <button class="nav-btn" data-page="bookings">▤ Бронирование</button>
+      <button class="nav-btn" data-page="payments">₸ Платежи</button>
+      <button class="nav-btn" data-page="tariffs">◷ Тарифы</button>
+      <button class="nav-btn" data-page="shop">▣ Магазин</button>
+      <button class="nav-btn" data-page="analytics">▥ Аналитика</button>
+      <button class="nav-btn" data-page="settings">⚙ Настройки</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="online-dot"></div>Система работает<p>ALT Cyber Club © 2026</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="small-label">ADMIN PANEL / ALT CYBER</div><h1 id="page-title">Панель управления</h1></div>
+      <div class="top-actions"><button class="icon-btn" onclick="showNotifications()" title="Уведомления">🔔 <span id="notification-count" class="notification-count">0</span></button><div class="admin"><div class="avatar" id="admin-avatar">A</div><div><b id="admin-name">Администратор</b><small>Club Manager</small></div></div><button class="logout-btn" type="button" onclick="logoutAdmin()">Выйти</button></div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="welcome"><div><span class="tag">WELCOME TO ALT CYBER</span><h2>Играй на максимуме.</h2><p>Управляй клубом в одном месте.</p></div><div class="welcome-icon">🎮</div></div>
+      <div class="stats">
+        <div class="stat-card"><span>Всего компьютеров</span><h2 id="total-pcs">0</h2><small>Оборудование клуба</small></div>
+        <div class="stat-card"><span>Свободные места</span><h2 id="free-pcs">0</h2><small class="green">Доступны для игры</small></div>
+        <div class="stat-card"><span>Клиенты</span><h2 id="total-clients">0</h2><small>В базе данных</small></div>
+        <div class="stat-card"><span>Общий доход</span><h2 id="total-income">0 ₸</h2><small>Все платежи</small></div>
+      </div>
+      <div class="content-grid">
+        <div class="panel"><div class="panel-heading"><h3>Состояние компьютеров</h3><span class="live">● LIVE</span></div><div id="dashboard-pcs" class="pc-grid"></div></div>
+        <div class="panel"><div class="panel-heading"><h3>Последние брони</h3><button class="text-btn" onclick="navigate('bookings')">Все брони →</button></div><div id="recent-bookings"></div></div>
+      </div>
+      <div class="panel section-gap"><div class="panel-heading"><h3>Активные игровые сессии</h3><span class="live">● ТАЙМЕРЫ</span></div><div id="active-sessions" class="session-grid"></div></div>
+    </section>
+
+    <section id="computers" class="page">
+      <div class="section-heading"><div><h2>Компьютеры</h2><p>План игрового зала и управление игровыми местами</p></div><button class="primary-btn" onclick="addComputer()">+ Добавить ПК</button></div>
+      <div class="panel floor-plan-panel">
+        <div class="panel-heading"><div><h3>Схема расположения компьютеров</h3><p class="muted">Нажмите на место, чтобы изменить статус компьютера</p></div><span class="live">● LIVE MAP</span></div>
+        <div class="live-map-stats" id="live-map-stats"></div>
+        <div class="live-map-toolbar"><input id="map-search" class="map-search" placeholder="Поиск компьютера..." oninput="renderPcMap()"><select id="map-filter" class="map-filter" onchange="renderPcMap()"><option value="all">Все места</option><option value="free">Свободные</option><option value="busy">Занятые</option><option value="maintenance">На ремонте</option></select><button class="map-tool-btn" onclick="resetMapView()">Сбросить фильтр</button></div>
+        <div class="floor-legend"><span><i class="legend-dot free"></i> Свободен</span><span><i class="legend-dot busy"></i> Занят</span><span><i class="legend-dot maintenance"></i> На ремонте</span><span class="map-live-note"><i class="pulse-dot"></i> Обновление в реальном времени</span></div>
+        <div class="floor-room"><div class="room-topline"><div class="room-label">ALT CYBER CLUB <span>/ FLOOR PLAN</span></div><div class="room-capacity" id="room-capacity">0 МЕСТ</div></div><div class="room-aisle">ЦЕНТРАЛЬНЫЙ ПРОХОД</div><div id="pc-floor-map" class="pc-floor-map"></div><div class="room-feature">ВХОД В ЗАЛ</div></div>
+        <p class="map-hint">Нажмите на компьютер, чтобы изменить статус. Используйте значок настройки, чтобы изменить его расположение.</p>
+      </div>
+      <div class="section-heading section-gap"><div><h2>Список компьютеров</h2><p>Подробная информация и управление</p></div></div>
+      <div id="all-pcs" class="pc-grid large-grid"></div>
+    </section>
+
+    <section id="clients" class="page"><div class="section-heading"><div><h2>Клиенты</h2><p>База пользователей, VIP-уровни и бонусы</p></div><button class="primary-btn" onclick="addClient()">+ Добавить клиента</button></div><input id="client-search" class="search" placeholder="Поиск по имени или телефону..."><div class="panel table-panel"><table><thead><tr><th>ID</th><th>Имя клиента</th><th>Телефон</th><th>Статус</th><th>Бонусы</th><th>Действие</th></tr></thead><tbody id="clients-table"></tbody></table></div></section>
+
+    <section id="bookings" class="page"><div class="section-heading"><div><h2>Бронирование и расписание</h2><p>Игровые сессии по времени и компьютерам</p></div><button class="primary-btn" onclick="addBooking()">+ Новая бронь</button></div><div class="panel schedule-panel"><div class="panel-heading"><h3>Расписание на сегодня</h3><span class="muted" id="schedule-date"></span></div><div id="schedule-grid" class="schedule-grid"></div></div><div class="panel table-panel section-gap"><table><thead><tr><th>ID</th><th>Клиент</th><th>Компьютер</th><th>Время / срок</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="bookings-table"></tbody></table></div></section>
+
+    <section id="payments" class="page"><div class="section-heading"><div><h2>Платежи</h2><p>История финансовых операций</p></div><button class="primary-btn" onclick="addPayment()">+ Добавить платеж</button></div><div class="panel table-panel"><table><thead><tr><th>ID</th><th>Клиент</th><th>Сумма</th><th>Дата</th><th>Источник</th></tr></thead><tbody id="payments-table"></tbody></table></div></section>
+
+    <section id="tariffs" class="page"><div class="section-heading"><div><h2>Тарифы</h2><p>Стоимость игровых сессий</p></div><button class="primary-btn" onclick="addTariff()">+ Добавить тариф</button></div><div id="tariff-list" class="tariff-grid"></div></section>
+
+    <section id="shop" class="page"><div class="section-heading"><div><h2>Магазин клуба</h2><p>Продажа товаров и контроль остатков</p></div><button class="primary-btn" onclick="addProduct()">+ Добавить товар</button></div><div class="stats shop-stats"><div class="stat-card"><span>Товаров в каталоге</span><h2 id="shop-products-count">0</h2></div><div class="stat-card"><span>Продажи магазина</span><h2 id="shop-sales-total">0 ₸</h2></div><div class="stat-card"><span>Низкий остаток</span><h2 id="shop-low-stock">0</h2></div></div><div id="shop-list" class="shop-grid"></div></section>
+
+    <section id="analytics" class="page"><div class="section-heading"><div><h2>Статистика и аналитика</h2><p>Финансовые показатели и активность клуба</p></div><span class="tag">ОБЩАЯ СТАТИСТИКА</span></div><div class="stats"><div class="stat-card"><span>Доход за сегодня</span><h2 id="today-income">0 ₸</h2></div><div class="stat-card"><span>Доход за месяц</span><h2 id="month-income">0 ₸</h2></div><div class="stat-card"><span>Завершено сессий</span><h2 id="finished-sessions">0</h2></div><div class="stat-card"><span>VIP-клиенты</span><h2 id="vip-clients">0</h2></div></div><div class="panel"><div class="panel-heading"><h3>Доход за последние 7 дней</h3></div><div id="income-chart" class="chart"></div></div><div class="content-grid section-gap"><div class="panel"><div class="panel-heading"><h3>Загрузка компьютеров</h3></div><div id="pc-analytics"></div></div><div class="panel"><div class="panel-heading"><h3>Популярные товары</h3></div><div id="top-products"></div></div></div></section>
+
+    <section id="settings" class="page"><div class="section-heading"><div><h2>Настройки администратора</h2><p>Профиль, параметры клуба и резервная копия</p></div></div><div class="settings-grid"><div class="panel"><h3>Профиль администратора</h3><label>Имя администратора<input id="setting-admin-name" class="field" type="text"></label><label>Название клуба<input id="setting-club-name" class="field" type="text"></label><button class="primary-btn" onclick="saveSettings()">Сохранить профиль</button></div><div class="panel"><h3>Безопасность</h3><label>Новый PIN-код<input id="setting-pin" class="field" type="password" inputmode="numeric" placeholder="Не менее 4 символов"></label><button class="primary-btn" onclick="changePin()">Изменить PIN-код</button><p class="hint">PIN-код хранится локально в браузере. Это демонстрационная защита, не серверная авторизация.</p></div><div class="panel"><h3>Данные проекта</h3><p class="hint">Экспортируй резервную копию или восстанови данные из JSON-файла.</p><div class="button-row"><button class="primary-btn" onclick="exportData()">↓ Экспорт JSON</button><label class="upload-btn">↑ Импорт JSON<input type="file" accept="application/json" onchange="importData(event)"></label></div><button class="danger-btn section-gap" onclick="resetData()">Сбросить все данные</button></div></div></section>
+
+    <footer>© 2026 ALT CYBER CLUB. ALL RIGHTS RESERVED.</footer>
+  </main>
+  <div id="auth-screen" class="auth-screen">
+    <form id="auth-form" class="auth-card">
+      <div class="logo auth-logo">ALT</div>
+      <span class="tag">ALT CYBER CLUB</span>
+      <h1>Вход администратора</h1>
+      <p>Войди, чтобы открыть панель и синхронизировать данные клуба.</p>
+      <label>Email<input id="auth-email" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+      <label>Пароль<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="Минимум 6 символов"></label>
+      <button class="primary-btn" id="auth-submit" type="submit">Войти</button>
+      <button class="text-btn auth-signup" id="auth-signup" type="button">Создать аккаунт администратора</button>
+      <p id="auth-message" class="auth-message" role="status"></p>
+    </form>
+  </div>
+  <div id="toast-container" class="toast-container"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
